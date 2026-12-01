@@ -11,7 +11,8 @@
 <body>
     <div class="min-h-screen flex">
         <div id="sidebar-overlay" class="hidden fixed inset-0 bg-black/40 z-40 md:hidden"></div>
-        <aside id="sidebar" class="fixed md:sticky top-0 left-0 z-50 bg-[#032A14] text-white w-full md:w-64 h-screen p-4 md:p-6 shrink-0 overflow-y-auto">
+        <aside id="sidebar" class="fixed md:sticky top-0 left-0 z-50 bg-[#032A14] text-white w-72 md:w-64 h-screen p-4 md:p-6 shrink-0 overflow-y-auto -translate-x-full md:translate-x-0 transition-transform duration-300">
+            <button type="button" id="sidebar-close-btn" class="md:hidden flex justify-end w-full mb-4 text-white text-2xl" aria-label="Fermer le menu">×</button>
             <div id="logo">
                 <img src="images/logoo.jpg" alt="logo" class="w-40 md:w-60 h-auto object-cover mt-18 mb-18">
             </div>
@@ -28,10 +29,11 @@
             </nav>
         </aside>
         <main class="flex-1 min-w-0">
+            <button type="button" id="menu-btn" class="md:hidden mb-4 p-2 text-2xl text-green-900" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false">  ☰</button>
             <div class="p-4 sm:p-6 lg:p-8">
                 <section class="relative min-h-[180px] sm:min-h-[200px] flex items-center rounded-xl overflow-hidden p-5 sm:p-10">
                     <div class="absolute inset-0 z-0 ">
-                        <img src="images/bienvenue.png" alt="bienvenue" class="w-full h-full rounded-lg">
+                        <img src="images/bienvenue.png" alt="bienvenue" class="w-full h-full rounded-lg object-cover shrink-0">
                     </div>
                     <div class="relative z-10 w-full sm:w-1/2 flex flex-col justify-center items-start">
                         <h2 class="text-2xl sm:text-3xl font-bold text-[#021A0C]"> Bienvenue sur FloraDesk ! </h2>
@@ -66,15 +68,18 @@
                     </div>
                     <div class="flex flex-col lg:flex-row gap-4 mb-6">
                         <div class="relative flex items-center flex-1 min-w-0 ">
-                            <img src="images/search.png" alt="" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 object-contain">
+                            <label for="search-input" class="sr-only">Rechercher une plante</label>
+                            <img src="images/search.png" alt="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 object-contain">
                             <input type="search" id="search-input" placeholder="chercher une plante..." class="w-full border border-gray-200 rounded-lg pl-10 pr-4 py-3">
                         </div>
                         <div class="flex-1">
+                            <label for="category-filter" class="sr-only">Filtrer par catégorie</label>
                             <select id="category-filter" class="w-full p-3 border border-gray-200 rounded-xl">
                                 <option value="all">Toutes les catégories</option>
                             </select>
                         </div>
                         <div class="flex-1">
+                            <label for="trier-par" class="sr-only">Trier les plantes</label>
                             <select id="trier-par" class="w-full p-3 border border-gray-200 rounded-xl">
                                     <option value="" disabled selected>Trier par</option>
                                     <option value="name-asc">Nom : A - Z</option>
@@ -90,7 +95,7 @@
                     </div>
                     <div id="plants-container" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"></div>
                 </section>
-                <dialog id="plant-dialog" class="w-full max-w-lg rounded-2xl p-6 shadow-xl backdrop:bg-black/50">
+                <dialog id="plant-dialog" aria-labelledby="dialog-title" class="w-full max-w-lg rounded-2xl p-6 shadow-xl backdrop:bg-black/50">
                     <h2 id="dialog-title" class="text-2xl font-bold text-gray-800 mb-6">Ajouter une plante</h2>
                     <form id="plant-form" class="space-y-4">
                         <div>
