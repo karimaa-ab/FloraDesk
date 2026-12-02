@@ -20,10 +20,137 @@ closeBtn.addEventListener("click", function () {
 //=======================================================================
 import{obtenirPlantes} from "./plants.js";
 import{afficherPlantes} from "./ui.js";
+import {
+    validerNom,
+    validerPrix,
+    validerQuantite,
+    validerCategorie,
+    validerExposition,
+    validerImage
+} from "./validation.js";
+const openDialogBtn = document.getElementById("add-plant-btn");
+const plantDialog = document.getElementById("plant-dialog");
+const plantName = document.getElementById("plant-name");
+const plantCategory = document.getElementById("plant-category");
+const plantPrice = document.getElementById("plant-price");
+const plantExposure = document.getElementById("plant-exposure");
+const plantQuantity = document.getElementById("plant-quantity");
+const nameError = document.getElementById("name-error");
+const categoryError = document.getElementById("category-error");
+const priceError = document.getElementById("price-error");
+const exposureError = document.getElementById("exposition-error");
+const quantityError = document.getElementById("quantity-error");
+const plantForm = document.getElementById("plant-form");
+const plantImage = document.getElementById("plant-image");
+const imageError = document.getElementById("image-error");
+const cancelDialogBtn = document.getElementById("cancel-dialog-btn");
 
+let plantes = [];
 async function chargerPlantes(){
-    const plantes = await obtenirPlantes();
+    plantes = await obtenirPlantes();
     afficherPlantes(plantes);
 }
 chargerPlantes();
+
+// Ouvrir le formulaire d'ajout
+openDialogBtn.addEventListener("click", function() {
+    plantDialog.showModal();
+});
+
+// Validation du nom en temps réel
+plantName.addEventListener("input", function(){
+    const valide = validerNom(plantName.value);
+    if(!valide){
+        nameError.textContent = "Nom invalide";
+    }else{
+        nameError.textContent= "";
+    }
+});
+// Validation du prix en temps réel
+plantPrice.addEventListener("input", function(){
+    const valide = validerPrix(plantPrice.value);
+    if(!valide){
+        priceError.textContent = "Prix invalide";
+    }else{
+        priceError.textContent= "";
+    }
+});
+// Validation de la Quantité en temps réel
+plantQuantity.addEventListener("input", function(){
+    const valide = validerQuantite(plantQuantity.value);
+    if(!valide){
+        quantityError.textContent = "Quantité invalide";
+    }else{
+        quantityError.textContent= "";
+    }
+});
+// Validation de tous les champs à la soumission
+plantForm.addEventListener("submit",function(event){
+    event.preventDefault();
+
+    const nomValide = validerNom(plantName.value);
+    const categorieValide = validerCategorie(plantCategory.value);
+    const expositionValide = validerExposition(plantExposure.value);
+    const prixValide = validerPrix(plantPrice.value);
+    const quantiteValide = validerQuantite(plantQuantity.value);
+    const imageValide = validerImage(plantImage.value);
+
+    if (!nomValide) {
+        nameError.textContent = "Nom invalide.";
+    } else {
+        nameError.textContent = "";
+    }
+
+    if (!prixValide) {
+        priceError.textContent = "Prix invalide.";
+    } else {
+        priceError.textContent = "";
+    }
+
+    if (!quantiteValide) {
+        quantityError.textContent = "Quantité invalide.";
+    } else {
+        quantityError.textContent = "";
+    }
+
+    if (!categorieValide) {
+        categoryError.textContent = "Veuillez saisir une catégorie.";
+    } else {
+        categoryError.textContent = "";
+    }
+
+    if (!expositionValide) {
+        exposureError.textContent = "Veuillez choisir une exposition.";
+    } else {
+        exposureError.textContent = "";
+    }
+
+    if (!imageValide) {
+        imageError.textContent = "URL de l'image invalide.";
+    } else {
+        imageError.textContent = "";
+    }
+
+    if ( !nomValide ||!categorieValide ||!expositionValide ||!prixValide ||!quantiteValide ||!imageValide
+) {
+        return;
+    }
+    const nouvellePlante ={
+        id: crypto.randomUUID(),
+        name: plantName.value.trim(),
+        category: plantCategory.value.trim(),
+        exposition: plantExposure.value,
+        quantity: Number(plantQuantity.value),
+        price: Number(plantPrice.value),
+        image: plantImage.value.trim()
+    }
+    plantes.push(nouvellePlante);
+    afficherPlantes(plantes);
+    plantForm.reset();
+    plantDialog.close();
+});
+// Fermer le formulaire avec le bouton Annuler
+cancelDialogBtn.addEventListener("click", function() {
+    plantDialog.close();
+});
 

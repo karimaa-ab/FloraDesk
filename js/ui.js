@@ -21,14 +21,18 @@ export function afficherPlantes(plantes){
             category.className = "text-gray-400 text-sm";
             carte.appendChild(titre);
             carte.appendChild(category);
+            const exposition =document.createElement("p");
+            exposition.textContent = plant.exposition;
+            exposition.className= "text-green-900  mt-2" ;
+            carte.appendChild(exposition);
             const prixQte = document.createElement("div");
             prixQte.className=" flex justify-around gap-2 items-center mt-4";
             const prix = document.createElement("p");
             prix.textContent = plant.price + " MAD";
             prix.className =" text-green-700 font-bold mt-2";
             const quantity = document.createElement("p");
-            quantity.textContent = " Qté "+ plant.quantity;
-            quantity.className ="bg-gray-200 text-black text-sm font-semibold rounded-full mt-2 p-2";
+            quantity.textContent = " Quantité "+ plant.quantity;
+            quantity.className ="bg-gray-100 text-black text-sm font-semibold rounded-full mt-2 p-2";
             prixQte.appendChild(prix);
             prixQte.appendChild(quantity);
             if(plant.quantity <= 5){
