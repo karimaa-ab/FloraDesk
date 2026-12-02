@@ -17,3 +17,13 @@ closeBtn.addEventListener("click", function () {
     menuBtn.setAttribute("aria-expanded", "false");
     closeBtn.focus();
 });
+//=======================================================================
+import{obtenirPlantes} from "./plants.js";
+import{afficherPlantes} from "./ui.js";
+
+async function chargerPlantes(){
+    const plantes = await obtenirPlantes();
+    afficherPlantes(plantes);
+}
+chargerPlantes();
+
