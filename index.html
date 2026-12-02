@@ -95,17 +95,19 @@
                     </div>
                     <div id="plants-container" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"></div>
                 </section>
-                <dialog id="plant-dialog" aria-labelledby="dialog-title" class="w-full max-w-lg rounded-2xl p-6 shadow-xl backdrop:bg-black/50">
+                <dialog id="plant-dialog" aria-labelledby="dialog-title" class="w-full max-w-lg rounded-2xl p-6 m-auto shadow-xl backdrop:bg-black/50">
                     <h2 id="dialog-title" class="text-2xl font-bold text-gray-800 mb-6">Ajouter une plante</h2>
                     <form id="plant-form" class="space-y-4">
                         <div>
                             <label for="plant-name" class="block text-sm font-medium mb-2">Nom de la plante</label>
                             <input type="text" id="plant-name" name="name" required class="w-full border border-gray-200 rounded-lg p-3" placeholder="Ex : Monstera">
+                            <p id="name-error" class="text-red-500 text-sm mt-1" aria-live="polite"></p>
                         </div>
 
                         <div>
                             <label for="plant-category" class="block text-sm font-medium mb-2">Catégorie</label>
                             <input type="text" id="plant-category" name="category" required class="w-full border border-gray-200 rounded-lg p-3" placeholder="Ex : Plante tropicale">
+                            <p id="category-error" class="text-red-500 text-sm mt-1" aria-live="polite"></p>
                         </div>
 
                         <div>
@@ -116,21 +118,25 @@
                                 <option value="Mi-ombre">Mi-ombre</option>
                                 <option value="Ombre">Ombre</option>
                             </select>
+                            <p id="exposition-error" class="text-red-500 text-sm mt-1" aria-live="polite"></p>
                         </div>
 
                         <div>
                             <label for="plant-quantity" class="block text-sm font-medium mb-2">Quantité</label>
                             <input type="number" id="plant-quantity" name="quantity" min="0" required step="1" class="w-full border border-gray-200 rounded-lg p-3" placeholder="Ex : 20" >
+                            <p id="quantity-error" class="text-red-500 text-sm mt-1" aria-live="polite"></p>
                         </div>
 
                         <div>
                             <label for="plant-price" class="block text-sm font-medium mb-2" >Prix unitaire (DH)</label>
                             <input type="number" id="plant-price" name="price" min="0" step="0.01" required class="w-full border border-gray-200 rounded-lg p-3" placeholder="Ex : 50">
+                            <p id="price-error" class="text-red-500 text-sm mt-1" aria-live="polite"></p>
                         </div>
 
                         <div>
                             <label for="plant-image" class="block text-sm font-medium mb-2">URL de l'image (facultatif)</label>
-                            <input type="url" id="plant-image" name="image" class="w-full border border-gray-200 rounded-lg p-3" placeholder="https://exemple.com/image.jpg">
+                            <input type="text" id="plant-image" name="image" class="w-full border border-gray-200 rounded-lg p-3" placeholder="https://exemple.com/image.jpg">
+                            <p id="image-error" class="text-red-500 text-sm mt-1" aria-live="polite"></p>
                         </div>
 
                         <div class="flex justify-end gap-3 pt-4">

@@ -10,4 +10,4 @@ export async function obtenirPlantes() {
     }catch(error){
         throw error;
     }
-}
+} 
