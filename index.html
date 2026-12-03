@@ -112,12 +112,7 @@
 
                         <div>
                             <label for="plant-exposure" class="block text-sm font-medium mb-2">Exposition</label>
-                            <select name="exposure" id="plant-exposure" required class="w-full border border-gray-200 rounded-lg p-3 bg-white">
-                                <option value="">Choisir une exposition</option>
-                                <option value="Soleil">Soleil</option>
-                                <option value="Mi-ombre">Mi-ombre</option>
-                                <option value="Ombre">Ombre</option>
-                            </select>
+                            <input type="text" id="plant-exposure" required class="w-full border border-gray-200 rounded-lg p-3 bg-white">
                             <p id="exposition-error" class="text-red-500 text-sm mt-1" aria-live="polite"></p>
                         </div>
 
@@ -150,7 +145,20 @@
                         <h2 class="text-2xl font-bold text-gray-800">Météo agricole</h2>
                         <p class="text-gray-500 mt-1">Consultez les conditions météorologiques.</p>
                     </div>
-                    <div id="weather-container" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100"></div>
+                    <div id="weather-container" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                        <div class="flex flex-col sm:flex-row gap-3 items-center justify-center">
+                            <div class="flex-1">
+                                <label for="city-input" class="block text-sm font-medium text-gray-700 mb-2">Ville de la pépinière</label>
+                                <input type="text" id="city-input" placeholder="Exemple : Nador" class="w-full px-4 py-3 border border-gray-300 rounded-lg">
+                            </div>
+
+                            <button type="button" id="search-weather-btn" class="px-6 py-3 mt-6 bg-green-700 text-white rounded-lg hover:bg-green-800 transition " >
+        Rechercher
+    </button>
+</div>
+
+<div id="weather-result" class="mt-6" aria-live="polite"></div>
+                    </div>
                 </section>
             </div>
 
