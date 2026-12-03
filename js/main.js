@@ -169,7 +169,7 @@ plantForm.addEventListener("submit",function(event){
 cancelDialogBtn.addEventListener("click", function() {
     plantDialog.close();
 });
-// Gestion du clic sur le bouton Modifier pour récupérer les informations de la plante sélectionnée
+// Gestion du clic sur le bouton Modifier et supprimer 
 listPlantes.addEventListener("click",function(event){
     if(event.target.classList.contains("btn-modifier")){
         const id = event.target.dataset.id;
@@ -185,6 +185,15 @@ listPlantes.addEventListener("click",function(event){
         plantPrice.value = planteAModifier.price;
         plantImage.value = planteAModifier.image || "";
         plantDialog.showModal();
+    }else if(event.target.classList.contains("btn-supprimer")){
+        const id = event.target.dataset.id;
+        const confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?");
+        if(confirmation){
+            plantes = plantes.filter(function(plant){
+                return plant.id !== id;
+            });
+            afficherPlantes(plantes);
+        }
     }
-})
+});
 
