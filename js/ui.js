@@ -1,5 +1,6 @@
 export function afficherPlantes(plantes){
     const listPlantes = document.getElementById("plants-container");
+    listPlantes.replaceChildren();
         plantes.forEach(function(plant) {
             const carte = document.createElement("article");
             carte.className= "border border-gray-100 rounded-xl p-3 hover:shadow-md transition";
