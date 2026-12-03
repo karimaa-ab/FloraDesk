@@ -39,7 +39,7 @@ export function afficherPlantes(plantes){
             if(plant.quantity <= 5){
                 const Critique = document.createElement("p");
                 Critique.textContent = "Stock critique";
-                Critique.className = "font-semibold text-red-500 bg-green-100 mt-2 text-center rounded-full p-2"; 
+                Critique.className = "font-semibold text-red-500 bg-[#F9F5F0] mt-2 text-center rounded-full px-2"; 
                 prixQte.appendChild(Critique); 
             }
             carte.append(prixQte);
