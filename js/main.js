@@ -44,8 +44,12 @@ const plantForm = document.getElementById("plant-form");
 const plantImage = document.getElementById("plant-image");
 const imageError = document.getElementById("image-error");
 const cancelDialogBtn = document.getElementById("cancel-dialog-btn");
+const listPlantes = document.getElementById("plants-container");
+const submitPlantBtn = document.getElementById("submit-plant-btn");
+
 
 let plantes = [];
+let planteModification = null;
 async function chargerPlantes(){
     plantes = await obtenirPlantes();
     afficherPlantes(plantes);
@@ -54,6 +58,9 @@ chargerPlantes();
 
 // Ouvrir le formulaire d'ajout
 openDialogBtn.addEventListener("click", function() {
+    planteModification = null;
+    plantForm.reset();
+    submitPlantBtn.textContent = "Ajouter";
     plantDialog.showModal();
 });
 
@@ -131,11 +138,18 @@ plantForm.addEventListener("submit",function(event){
         imageError.textContent = "";
     }
 
-    if ( !nomValide ||!categorieValide ||!expositionValide ||!prixValide ||!quantiteValide ||!imageValide
-) {
+    if ( !nomValide ||!categorieValide ||!expositionValide ||!prixValide ||!quantiteValide ||!imageValide) {
         return;
     }
-    const nouvellePlante ={
+    if(planteModification){
+        planteModification.name = plantName.value.trim();
+        planteModification.category = plantCategory.value.trim();
+        planteModification.exposition = plantExposure.value;
+        planteModification.quantity = Number(plantQuantity.value);
+        planteModification.price = Number(plantPrice.value);
+        planteModification.image = plantImage.value.trim();
+    }else{
+        const nouvellePlante = {
         id: crypto.randomUUID(),
         name: plantName.value.trim(),
         category: plantCategory.value.trim(),
@@ -143,9 +157,11 @@ plantForm.addEventListener("submit",function(event){
         quantity: Number(plantQuantity.value),
         price: Number(plantPrice.value),
         image: plantImage.value.trim()
+        };
+        plantes.push(nouvellePlante);
     }
-    plantes.push(nouvellePlante);
     afficherPlantes(plantes);
+    planteModification = null;
     plantForm.reset();
     plantDialog.close();
 });
@@ -153,4 +169,22 @@ plantForm.addEventListener("submit",function(event){
 cancelDialogBtn.addEventListener("click", function() {
     plantDialog.close();
 });
+// Gestion du clic sur le bouton Modifier pour récupérer les informations de la plante sélectionnée
+listPlantes.addEventListener("click",function(event){
+    if(event.target.classList.contains("btn-modifier")){
+        const id = event.target.dataset.id;
+        const planteAModifier = plantes.find(function(plant){
+            return plant.id === id;
+        });
+        planteModification = planteAModifier;
+        submitPlantBtn.textContent = "Modifier";
+        plantName.value = planteAModifier.name;
+        plantCategory.value = planteAModifier.category;
+        plantExposure.value = planteAModifier.exposition;
+        plantQuantity.value = planteAModifier.quantity;
+        plantPrice.value = planteAModifier.price;
+        plantImage.value = planteAModifier.image || "";
+        plantDialog.showModal();
+    }
+})
 
