@@ -28,6 +28,8 @@ import {
     validerExposition,
     validerImage
 } from "./validation.js";
+import{mettreAJourDashboard} from "./dashboard.js";
+
 const openDialogBtn = document.getElementById("add-plant-btn");
 const plantDialog = document.getElementById("plant-dialog");
 const plantName = document.getElementById("plant-name");
@@ -53,6 +55,7 @@ let planteModification = null;
 async function chargerPlantes(){
     plantes = await obtenirPlantes();
     afficherPlantes(plantes);
+    mettreAJourDashboard(plantes);
 }
 chargerPlantes();
 
@@ -161,6 +164,7 @@ plantForm.addEventListener("submit",function(event){
         plantes.push(nouvellePlante);
     }
     afficherPlantes(plantes);
+    mettreAJourDashboard(plantes);
     planteModification = null;
     plantForm.reset();
     plantDialog.close();
@@ -193,6 +197,7 @@ listPlantes.addEventListener("click",function(event){
                 return plant.id !== id;
             });
             afficherPlantes(plantes);
+            mettreAJourDashboard(plantes);
         }
     }
 });
