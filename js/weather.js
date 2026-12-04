@@ -15,7 +15,6 @@ export async function obtenirCoordonneesVille(ville){
         }
         return data.results;
     }catch(error){
-        console.log(error);
         if(error instanceof TypeError){
             throw new Error("Erreur réseau. Vérifiez votre connexion internet.");
         }
