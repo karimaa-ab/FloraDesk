@@ -240,15 +240,22 @@ btnSearchWeather.addEventListener("click",async function(){
                 const latitude = resultat[0];
                 const longitude = resultat[1];
                 const meteo = await obtenirMeteo(latitude, longitude);
+                let conseil = "Arrosage normal selon les besoins des plantes.";
+                if(meteo.precipitation > 0){
+                    conseil = "Réduire l'arrosage : des précipitations sont en cours.";
+                }
+                else if(meteo.temperature_2m >= 30){
+                    conseil = "Surveiller l'humidité du sol et arroser si nécessaire.";
+                }
                 weatherResult.innerHTML = 
                    `<div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 ">
                         <h3 class="text-xl font-bold mb-4">Météo</h3>
 
-                        <p>Température : ${meteo.temperature_2m} °C</p>
-                        <p>Humidité : ${meteo.relative_humidity_2m} %</p>
-                        <p>Précipitations : ${meteo.precipitation} mm</p>
-                        <p>Vent : ${meteo.wind_speed_10m} km/h</p>
-                        <p>Code météo : ${meteo.weather_code}</p>
+                        <p> 🌡️ Température : ${meteo.temperature_2m} °C</p>
+                        <p> 💧 Humidité : ${meteo.relative_humidity_2m} %</p>
+                        <p> 🌧️ Précipitations : ${meteo.precipitation} mm</p>
+                        <p> 💨 Vent : ${meteo.wind_speed_10m} km/h</p>
+                        <p class="font-semibold text-green-500"> 🌱 Conseil d'entretien : ${conseil}</p>
                     </div>` ;
             }catch(error){
                 weatherResult.textContent = error.message;
