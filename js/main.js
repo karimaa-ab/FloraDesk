@@ -35,6 +35,7 @@ import {
 } from "./validation.js";
 import{mettreAJourDashboard} from "./dashboard.js";
 import { obtenirCoordonneesVille, obtenirMeteo } from "./weather.js";
+import {rechercherPlantes, filtrerParCategorie, trierPlantes} from "./filters.js";
 
 const openDialogBtn = document.getElementById("add-plant-btn");
 const plantDialog = document.getElementById("plant-dialog");
@@ -58,6 +59,9 @@ const cityInput = document.getElementById("city-input");
 const btnSearchWeather = document.getElementById("search-weather-btn");
 const weatherResult = document.getElementById("weather-result");
 const citySelection = document.getElementById("city-selection");
+const searchInput = document.getElementById("search-input");
+const categoryFilter = document.getElementById("category-filter");
+const sortSelect = document.getElementById("trier-par");
 
 
 let plantes = [];
@@ -270,4 +274,22 @@ btnSearchWeather.addEventListener("click",async function(){
         weatherResult.textContent = error.message;
     }    
 });
-
+// Gérer la recherche dynamique des plantes
+function actualiserAffichage(){
+    const motCle = searchInput.value.trim();
+    let plantesFiltrees = rechercherPlantes(plantes, motCle);
+    const categorie = categoryFilter.value;
+    plantesFiltrees = filtrerParCategorie(plantesFiltrees, categorie);
+    const critereTri = sortSelect.value;
+    plantesFiltrees = trierPlantes(plantesFiltrees, critereTri);
+    afficherPlantes(plantesFiltrees);
+}
+searchInput.addEventListener("input", function(){
+    actualiserAffichage();
+});
+categoryFilter.addEventListener("change", function(){
+    actualiserAffichage();
+});
+sortSelect.addEventListener("change", function(){
+    actualiserAffichage();
+});
