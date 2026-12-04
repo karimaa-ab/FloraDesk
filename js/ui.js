@@ -1,7 +1,14 @@
 export function afficherPlantes(plantes){
     const listPlantes = document.getElementById("plants-container");
     listPlantes.replaceChildren();
-        plantes.forEach(function(plant) {
+    const etatVide = document.getElementById("etat-vide");
+    if(plantes.length === 0){
+        etatVide.classList.remove("hidden");
+        return;
+    } else {
+        etatVide.classList.add("hidden");
+    }    
+    plantes.forEach(function(plant) {
             const carte = document.createElement("article");
             carte.className= "border border-gray-100 rounded-xl p-3 hover:shadow-md transition";
             const contImg = document.createElement("div");
