@@ -29,6 +29,7 @@ import {
     validerImage
 } from "./validation.js";
 import{mettreAJourDashboard} from "./dashboard.js";
+import { obtenirCoordonneesVille, obtenirMeteo } from "./weather.js";
 
 const openDialogBtn = document.getElementById("add-plant-btn");
 const plantDialog = document.getElementById("plant-dialog");
@@ -48,6 +49,10 @@ const imageError = document.getElementById("image-error");
 const cancelDialogBtn = document.getElementById("cancel-dialog-btn");
 const listPlantes = document.getElementById("plants-container");
 const submitPlantBtn = document.getElementById("submit-plant-btn");
+const cityInput = document.getElementById("city-input");
+const btnSearchWeather = document.getElementById("search-weather-btn");
+const weatherResult = document.getElementById("weather-result");
+const citySelection = document.getElementById("city-selection");
 
 
 let plantes = [];
@@ -200,5 +205,57 @@ listPlantes.addEventListener("click",function(event){
             mettreAJourDashboard(plantes);
         }
     }
+});
+
+// Météo
+btnSearchWeather.addEventListener("click",async function(){
+    const city = cityInput.value.trim();
+    if(city === ""){
+        weatherResult.textContent = "Veuillez saisir une ville.";
+        return;
+    }
+    try{
+        weatherResult.textContent = "Chargement de la météo... ⏳"
+        const villes = await obtenirCoordonneesVille(city);
+        citySelection.replaceChildren();
+        const selectVille = document.createElement("select");
+        selectVille.id = "select-ville";
+        citySelection.appendChild(selectVille);
+        const optionVide = document.createElement("option");
+        optionVide.value = "";
+        optionVide.textContent = "Choisissez une ville";
+        optionVide.selected = true;
+        optionVide.disabled = true;
+        selectVille.appendChild(optionVide);
+        villes.forEach(function(ville) {
+           const option = document.createElement("option");
+           option.value = `${ville.latitude},${ville.longitude}`;
+           option.textContent = `${ville.name}, ${ville.country}`;
+           selectVille.appendChild(option);
+        });
+        selectVille.addEventListener("change", async function(){
+            try{
+                const coordonnees = selectVille.value;
+                const resultat = coordonnees.split(",");
+                const latitude = resultat[0];
+                const longitude = resultat[1];
+                const meteo = await obtenirMeteo(latitude, longitude);
+                weatherResult.innerHTML = 
+                   `<div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 ">
+                        <h3 class="text-xl font-bold mb-4">Météo</h3>
+
+                        <p>Température : ${meteo.temperature_2m} °C</p>
+                        <p>Humidité : ${meteo.relative_humidity_2m} %</p>
+                        <p>Précipitations : ${meteo.precipitation} mm</p>
+                        <p>Vent : ${meteo.wind_speed_10m} km/h</p>
+                        <p>Code météo : ${meteo.weather_code}</p>
+                    </div>` ;
+            }catch(error){
+                weatherResult.textContent = error.message;
+            }        
+        });
+    }catch(error){
+        weatherResult.textContent = error.message;
+    }    
 });
 
