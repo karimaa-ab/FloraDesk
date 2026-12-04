@@ -76,6 +76,11 @@
                             <label for="category-filter" class="sr-only">Filtrer par catégorie</label>
                             <select id="category-filter" class="w-full p-3 border border-gray-200 rounded-xl">
                                 <option value="all">Toutes les catégories</option>
+                                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                                <option value="Aromatique">Aromatique</option>
+                                <option value="Arbre fruitier">Arbre fruitier</option>
+                                <option value="Succulente">Succulente</option>
+                                <option value="ornementale">Plante ornementale</option>
                             </select>
                         </div>
                         <div class="flex-1">
@@ -106,7 +111,14 @@
 
                         <div>
                             <label for="plant-category" class="block text-sm font-medium mb-2">Catégorie</label>
-                            <input type="text" id="plant-category" name="category" required class="w-full border border-gray-200 rounded-lg p-3" placeholder="Ex : Plante tropicale">
+                            <select id="plant-category" name="category" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                                <option value="">Choisir une catégorie</option>
+                                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                                <option value="Aromatique">Aromatique</option>
+                                <option value="Arbre fruitier">Arbre fruitier</option>
+                                <option value="Succulente">Succulente</option>
+                                <option value="ornementale">Plante ornementale</option>
+                            </select>
                             <p id="category-error" class="text-red-500 text-sm mt-1" aria-live="polite"></p>
                         </div>
 
@@ -152,12 +164,11 @@
                                 <input type="text" id="city-input" placeholder="Exemple : Nador" class="w-full px-4 py-3 border border-gray-300 rounded-lg">
                             </div>
 
-                            <button type="button" id="search-weather-btn" class="px-6 py-3 mt-6 bg-green-700 text-white rounded-lg hover:bg-green-800 transition " >
-        Rechercher
-    </button>
-</div>
+                            <button type="button" id="search-weather-btn" class="px-6 py-3 mt-6 bg-green-700 text-white rounded-lg hover:bg-green-800 transition " >Rechercher</button>
+                            <div id="city-selection" class="mt-4"></div>
+                        </div>
 
-<div id="weather-result" class="mt-6" aria-live="polite"></div>
+                        <div id="weather-result" class="mt-6"></div>
                     </div>
                 </section>
             </div>
