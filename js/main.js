@@ -17,6 +17,11 @@ closeBtn.addEventListener("click", function () {
     menuBtn.setAttribute("aria-expanded", "false");
     closeBtn.focus();
 });
+overlay.addEventListener("click", function () {
+    sidebar.classList.add("-translate-x-full");
+    overlay.classList.add("hidden");
+    menuBtn.setAttribute("aria-expanded", "false");
+});
 //=======================================================================
 import{obtenirPlantes} from "./plants.js";
 import{afficherPlantes} from "./ui.js";

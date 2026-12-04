@@ -10,7 +10,7 @@ export function afficherPlantes(plantes){
                 const image = document.createElement("img");
                 image.setAttribute("src", plant.image);
                 image.setAttribute("alt", plant.name);
-                image.className = "h-full w-full object-contain rounded-lg";
+                image.className = "h-full w-full object-cover shadow-sm rounded-lg";
                 contImg.appendChild(image);
                 carte.appendChild(contImg);
             }
