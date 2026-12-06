@@ -67,9 +67,14 @@ const sortSelect = document.getElementById("trier-par");
 let plantes = [];
 let planteModification = null;
 async function chargerPlantes(){
-    plantes = await obtenirPlantes();
-    afficherPlantes(plantes);
-    mettreAJourDashboard(plantes);
+    try{
+        plantes = await obtenirPlantes();
+        afficherPlantes(plantes);
+        mettreAJourDashboard(plantes);
+    }catch(error){
+        console.error("Erreur :", error);
+        listPlantes.textContent = "Erreur lors du chargement des plantes. Veuillez réessayer plus tard.";
+    }
 }
 chargerPlantes();
 
