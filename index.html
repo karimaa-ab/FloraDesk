@@ -17,7 +17,7 @@
                 <img src="images/logoo.jpg" alt="logo" class="w-40 md:w-60 h-auto object-cover mt-18 mb-18">
             </div>
             <nav class="flex flex-col gap-4">
-                <a href="#dashboard" class="flex items-center gap-4 bg-white/20 rounded-lg px-4 py-3">
+                <a href="#dashboard" class="flex items-center gap-4 hover:bg-white/20 rounded-lg px-4 py-3">
                     <span>Tableau de bord</span>
                 </a>
                 <a href="#plantes" class="flex items-center gap-4 hover:bg-white/20 rounded-lg px-4 py-3">
@@ -30,14 +30,14 @@
         </aside>
         <main class="flex-1 min-w-0">
             <button type="button" id="menu-btn" class="md:hidden mb-4 p-2 text-2xl text-green-900" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false">  ☰</button>
-            <header class="text-green-900 text-center p-4 font-serif font-bold shadow-lg rounded-lg text-2xl">FloraDesk</header>
+            <header class="text-green-900 text-center p-2 font-serif font-bold shadow-lg rounded-lg text-2xl">FloraDesk</header>
             <div class="p-4 sm:p-6 lg:p-8">
                 <section class="relative min-h-[180px] sm:min-h-[200px] flex items-center rounded-xl overflow-hidden p-5 sm:p-10">
                     <div class="absolute inset-0 z-0 ">
                         <img src="images/bienvenue.png" alt="bienvenue" class="w-full h-full rounded-lg object-cover shrink-0">
                     </div>
                     <div class="relative z-10 w-full sm:w-1/2 flex flex-col justify-center items-start">
-                        <h2 class="text-xl sm:text-2xl font-bold text-[#021A0C]"> Bienvenue sur FloraDesk ! </h2>
+                        <h1 class="text-xl sm:text-2xl font-bold text-[#021A0C]"> Bienvenue sur FloraDesk ! </h1>
                         <p class="text-[#302044] mt-3 font-semibold text-sm sm:text-base"> Gérez votre pépinière et consultez la météo agricole en toute simplicité.</p>
                         <a href="#plantes" class="mt-2 py-2 px-4 bg-[#032A14] rounded-full text-white text-base ">Découvrez les plantes →</a>
                     </div>
@@ -113,13 +113,13 @@
 
                         <div>
                             <label for="plant-category" class="block text-sm font-medium mb-2">Catégorie</label>
-                            <select id="plant-category" name="category" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <select id="plant-category" name="category" required class="w-full px-4 py-3 border border-gray-300 rounded-lg ">
                                 <option value="">Choisir une catégorie</option>
                                 <option value="Plante d'intérieur">Plante d'intérieur</option>
                                 <option value="Aromatique">Aromatique</option>
                                 <option value="Arbre fruitier">Arbre fruitier</option>
                                 <option value="Succulente">Succulente</option>
-                                <option value="ornementale">Plante ornementale</option>
+                                <option value="Plante ornementale">Plante ornementale</option>
                             </select>
                             <p id="category-error" class="text-red-500 text-sm mt-1" aria-live="polite"></p>
                         </div>
